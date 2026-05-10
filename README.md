@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Special Sits Desk
 
-## Getting Started
+A visual analyst cockpit for learning special situations investing through live-style signals, historical analogs, memo reps, and IC drills.
 
-First, run the development server:
+Built to practice the analyst workflow for Bain Capital Special Situations using only public data and mock scenarios.
+
+---
+
+## Guardrails
+
+- **Educational use only.** This is not investment advice, legal advice, tax advice, or trading recommendations.
+- Does not reflect Bain Capital's internal processes, proprietary data, or investment decisions.
+- All case data is for educational simulation only.
+- All progress, memos, and IC drill data are saved **only in your browser** via localStorage. Nothing is sent to a server.
+
+---
+
+## Features
+
+- **Market Radar** — 10 mock daily signals with priority and Bain relevance scores (distress, LMEs, growth capital, Chapter 11)
+- **Case Library** — 6 deep-dive cases: Lincoln Financial, Duravent, Power Home Remodeling, WeWork, Hertz, Carvana
+- **Case Cockpit** — Capital stack, stakeholders, stress signals, structure ideas, timeline, and matched historical analogs per case
+- **Study Tracker** — 8-item checklist per case, saved to localStorage, with progress bar
+- **Memo Editor** — 11-section structured analyst memo with auto-save and copy-to-clipboard
+- **IC Simulator** — 4 personas (Credit Skeptic, Structuring Partner, Value Creation, Risk) × 3 questions each. Self-score 1–5 with summary and study recommendation.
+- **Historical Analog Library** — 30+ deals from the 1960s to 2023, filterable by decade, situation type, asset class, structure, and investor
+- **Dashboard** — Progress across all cases, weakest study areas, recommended next case
+
+---
+
+## Local Setup
+
+**Requirements:** Node.js 18+
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd special-sits-desk
+npm install
+npm run dev -- -p 3001
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3001](http://localhost:3001).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy to Vercel
 
-## Learn More
+### Option A: Vercel CLI (recommended)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build          # verify build passes
+vercel                 # follow prompts (framework: Next.js, root: .)
+vercel --prod          # promote to production
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Option B: Vercel Dashboard
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this repo to GitHub
+2. Go to [vercel.com](https://vercel.com) → New Project → Import from GitHub
+3. Framework: Next.js — leave all defaults
+4. Click Deploy
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js 16 (App Router)
+- TypeScript
+- Tailwind CSS v4
+- localStorage (no database, no auth, no external APIs)
